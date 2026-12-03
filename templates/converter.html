@@ -1,0 +1,35 @@
+<section class="wrap narrow pad">
+  <p class="kicker">Free tool</p>
+  <h1>Lab unit converter</h1>
+  <p class="lead">US labs usually report in conventional units (like mg/dL). Most other countries use SI units (like mmol/L). Pick a biomarker and type a value to see it in the other system.</p>
+  <p class="head-badge"><a href="{{cta}}" class="badge-link"><img src="/img/appstore-badge.svg" alt="Download on the App Store" width="150" height="50"></a></p>
+
+  <div class="panel converter" id="converter">
+    <label for="cv-marker">Biomarker</label>
+    <select id="cv-marker"></select>
+    <div class="cv-row">
+      <div>
+        <label for="cv-a" id="cv-a-label">Conventional</label>
+        <div class="cv-input"><input id="cv-a" type="number" inputmode="decimal" step="any" placeholder="Enter a value"><span id="cv-a-unit"></span></div>
+      </div>
+      <button type="button" class="swap" id="cv-swap" aria-label="Swap direction">⇄</button>
+      <div>
+        <label for="cv-b" id="cv-b-label">SI</label>
+        <div class="cv-input"><input id="cv-b" type="number" inputmode="decimal" step="any" placeholder="Enter a value"><span id="cv-b-unit"></span></div>
+      </div>
+    </div>
+    <p class="muted small" id="cv-note"></p>
+  </div>
+
+  <div class="prose">
+    <h2>Why the same result has two numbers</h2>
+    <p>A lab measures how much of something is in your blood. Conventional units count it by weight (milligrams per deciliter, mg/dL). SI units count it by the number of molecules (millimoles per liter, mmol/L). Neither is more accurate. They're two scales for the same amount, and the factor between them is different for every substance because every molecule has a different weight.</p>
+    <p>That's why a reading of 90 for glucose in mg/dL is about 5.0 in mmol/L, while cholesterol uses a different factor entirely. You can't reuse one biomarker's conversion for another.</p>
+    <h2>Rounding and lab differences</h2>
+    <p>These conversions use standard factors. A lab may round differently or use a slightly different factor, so the value printed on your report is always the one to go by. The converter only changes units. It doesn't tell you whether a value is in range, because reference ranges differ from lab to lab.</p>
+    <h2>Keep every report in one unit</h2>
+    <p>If your results come from labs in different countries, BioMap stores each value in one standard unit and lets you view your whole history in either US conventional or SI units, so readings from different labs line up on the same chart.</p>
+    <p><a href="{{cta}}" class="badge-link"><img src="/img/appstore-badge.svg" alt="Download on the App Store" width="160" height="53"></a></p>
+  </div>
+</section>
+<script src="/js/converter.js" defer></script>

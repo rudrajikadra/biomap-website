@@ -1,0 +1,30 @@
+<article class="post">
+  <header class="wrap narrow post-head">
+    <p class="kicker"><a href="/blog/">BioMap blog</a></p>
+    <h1>{{title}}</h1>
+    <p class="lead">{{desc}}</p>
+    <p class="meta"><time datetime="{{iso}}">{{date}}</time> · {{minutes}} min read · By the BioMap team</p>
+    <p class="head-badge"><a href="{{cta}}" class="badge-link"><img src="/img/appstore-badge.svg" alt="Download on the App Store" width="150" height="50"></a></p>
+  </header>
+  <figure class="wrap narrow hero-figure"><img src="{{hero}}" alt="{{hero_alt}}"></figure>
+  <div class="wrap narrow prose">
+{{content}}
+    <aside class="app-cta">
+      <img src="/img/app-icon-180.png" alt="" width="64" height="64">
+      <div>
+        <p class="cta-title">Keep every result in one place</p>
+        <p>BioMap turns lab reports into a trend chart for each biomarker, for you and your family. Screens shown here use fictional sample data.</p>
+        <a href="{{cta}}" class="badge-link"><img src="/img/appstore-badge.svg" alt="Download on the App Store" width="150" height="50"></a>
+      </div>
+    </aside>
+    <section class="sources">
+      <h2>Sources</h2>
+      <ul>{{sources}}</ul>
+      <p class="fine">Last reviewed {{updated}}. This article explains what lab tests measure. It is not medical advice and can't tell you what your own results mean: reference ranges differ between labs, and only a qualified healthcare professional who knows your history can interpret them.</p>
+    </section>
+  </div>
+  <section class="wrap pad related">
+    <h2>Keep reading</h2>
+    <div class="post-grid">{{related}}</div>
+  </section>
+</article>
