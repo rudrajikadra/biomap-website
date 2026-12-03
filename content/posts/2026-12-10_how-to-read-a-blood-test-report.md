@@ -2,7 +2,7 @@
 title: How to read a blood test report: the five columns on every lab result
 description: Test name, result, unit, reference range and flag. A plain-English guide to the columns on a blood test report and what each one is telling you.
 date: 2026-12-10
-status: draft
+status: scheduled
 seed: 08-fresh-start
 hero: /img/shots/08-fresh-start/detail.jpg
 hero_alt: BioMap biomarker detail showing a single reading with its value, unit, range bar and status

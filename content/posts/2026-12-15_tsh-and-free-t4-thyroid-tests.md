@@ -2,7 +2,7 @@
 title: TSH and free T4: why the main thyroid test isn't made by your thyroid
 description: TSH is made by the pituitary gland, not the thyroid. Here's what TSH and free T4 measure, how they're linked, and why they're usually tested together.
 date: 2026-12-15
-status: draft
+status: scheduled
 seed: 02-in-range-drifting
 hero: /img/shots/02-in-range-drifting/tsh.jpg
 hero_alt: BioMap TSH trend chart across several blood tests

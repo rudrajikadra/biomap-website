@@ -2,7 +2,7 @@
 title: Liver function tests explained: ALT, AST, ALP, GGT and bilirubin
 description: A liver panel usually reports four enzymes and a pigment. Here's what ALT, AST, ALP, GGT and bilirubin each are, and where in the body they come from.
 date: 2026-12-17
-status: draft
+status: scheduled
 seed: 02-in-range-drifting
 hero: /img/shots/02-in-range-drifting/alt.jpg
 hero_alt: BioMap ALT trend chart across several blood tests

@@ -2,7 +2,7 @@
 title: HbA1c vs fasting glucose: two blood-sugar numbers, two time windows
 description: Fasting glucose is a snapshot of one morning. HbA1c reflects roughly the last three months. Here's what each one measures and why reports often list both.
 date: 2026-12-08
-status: draft
+status: scheduled
 seed: 02-in-range-drifting
 hero: /img/shots/02-in-range-drifting/hba1c.jpg
 hero_alt: BioMap trend chart for HbA1c across several blood tests

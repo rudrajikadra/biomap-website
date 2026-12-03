@@ -2,7 +2,7 @@
 title: Ferritin, serum iron and transferrin saturation: three iron numbers, three different questions
 description: Iron studies print three results that sound alike. Ferritin, serum iron and transferrin saturation each measure a different part of how the body handles iron.
 date: 2026-12-09
-status: draft
+status: scheduled
 seed: 05-maya-iron-b12
 hero: /img/shots/05-maya-iron-b12/ferritin.jpg
 hero_alt: BioMap ferritin trend chart for a sample profile across several tests

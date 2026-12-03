@@ -196,11 +196,11 @@ FEATURES = [
     "Review screen to check every value before it is saved",
     "A trend chart for every biomarker across all your reports, with the reference range behind it",
     "View results in US conventional or SI units",
-    "Family profiles: up to 2 on the free plan, up to 15 with Pro",
+    "Family profiles: up to 15, each with its own dashboard, charts and timeline",
     "Timeline of every report with notes, doctor notes, vaccinations, prescriptions and documents",
     "Apple Health vitals import",
     "Optional Face ID app lock",
-    "PDF export of a summary, original reports or the full timeline (Pro)",
+    "PDF export of a GP-ready summary, the original reports or the full timeline",
     "Data stays on your device and in your own private iCloud; no BioMap server stores health data",
 ]
 
@@ -266,7 +266,6 @@ def build(today, preview):
     app_ld = jsonld({"@context": "https://schema.org", "@type": "MobileApplication",
                      "name": SITE["full_name"], "operatingSystem": "iOS 26, iPadOS 26, macOS 26",
                      "applicationCategory": "HealthApplication",
-                     "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
                      "url": f"https://apps.apple.com/app/id{SITE['app_id']}",
                      "description": SITE["description"], "publisher": org,
                      "image": SITE["base_url"] + "/img/app-icon-512.png",
@@ -275,9 +274,7 @@ def build(today, preview):
                      "featureList": FEATURES}) + jsonld(
         {"@context": "https://schema.org", "@type": "WebSite", "name": "BioMap",
          "url": SITE["base_url"] + "/", "publisher": org})
-    p = SITE["pricing_us"]
-    home = render("home.html", cta=store_link("web-home"), cta2=store_link("web-home-pricing"),
-                  monthly=p["monthly"], annual=p["annual"], lifetime=p["lifetime"],
+    home = render("home.html", cta=store_link("web-home"), cta2=store_link("web-home-features"),
                   latest="".join(card(x) for x in live[:3]),
                   latest_display="" if live else ' style="display:none"')
     faq = [{"@type": "Question", "name": strip_tags(q),
@@ -323,13 +320,11 @@ def build(today, preview):
             "## Key facts", "",
             f"- App Store: https://apps.apple.com/app/id{SITE['app_id']}",
             "- Platforms: iPhone and iPad (iOS/iPadOS 26+), Mac with Apple silicon (macOS 26+), Apple Vision Pro",
-            f"- Price: free (2 profiles, 3 uploads). BioMap Pro (US): {SITE['pricing_us']['monthly']}/month, "
-            f"{SITE['pricing_us']['annual']}/year or {SITE['pricing_us']['lifetime']} lifetime",
             "- Privacy: results are stored on the device and in the user's own private iCloud; "
             "no BioMap server stores health data",
             f"- Privacy policy: {SITE['legal']['privacy']}", ""] + \
            ["## Features", ""] + [f"- {f}" for f in FEATURES] + ["", "## Pages", "",
-            f"- [Home]({B}/): what BioMap does, pricing and FAQ",
+            f"- [Home]({B}/): what BioMap does, every feature and FAQ",
             f"- [Lab unit converter]({B}/tools/lab-unit-converter/): convert blood test results between "
             "US conventional and SI units",
             f"- [Blog]({B}/blog/): plain-English explainers on what each blood test number measures", ""]

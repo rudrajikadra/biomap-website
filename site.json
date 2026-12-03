@@ -3,7 +3,7 @@
   "full_name": "BioMap: Blood Test Tracker",
   "base_url": "https://getbiomap.com",
   "tagline": "Know your numbers over time",
-  "description": "BioMap turns blood test PDFs, scans and photos into one private record of every biomarker, with a trend chart for each, for you and your family. Free on the App Store for iPhone, iPad and Mac.",
+  "description": "BioMap turns blood test PDFs, scans and photos into one private record of every biomarker, with a trend chart for each, for you and your family. On the App Store for iPhone, iPad and Mac.",
   "app_id": "6780337778",
   "provider_token": "129003483",
   "store_url": "https://apps.apple.com/app/apple-store/id6780337778",
@@ -11,11 +11,6 @@
     "privacy": "https://rudrajikadra.github.io/biomap-legal/privacy.html",
     "terms": "https://rudrajikadra.github.io/biomap-legal/terms.html",
     "support": "https://rudrajikadra.github.io/biomap-legal/support.html"
-  },
-  "pricing_us": {
-    "monthly": "$3.99",
-    "annual": "$24.99",
-    "lifetime": "$79.99"
   },
   "indexnow_key": "7851fc7f91d5e5c78d287790a49d8606"
 }

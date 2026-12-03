@@ -2,7 +2,7 @@
 title: How to track your blood test results over time
 description: One blood test is a snapshot. A run of tests shows how each number has moved. A practical way to keep years of lab results organized, across labs and units.
 date: 2026-12-11
-status: draft
+status: scheduled
 seed: 07-long-timeline
 hero: /img/shots/07-long-timeline/long-chart.jpg
 hero_alt: BioMap Hemoglobin A1c chart with twelve readings from 2022 to 2026
@@ -55,7 +55,7 @@ Tap any biomarker and you get its chart across every test you've added, with the
 
 ![BioMap Hemoglobin A1c chart with twelve readings from 2022 to 2026](/img/shots/07-long-timeline/long-chart.jpg "Twelve tests, one line (sample data)")
 
-When it's time for an appointment, BioMap Pro can export a GP-ready PDF summary, the original reports or the whole timeline.
+When it's time for an appointment, BioMap can export a GP-ready PDF summary, the original reports or the whole timeline.
 
 ## The short version
 

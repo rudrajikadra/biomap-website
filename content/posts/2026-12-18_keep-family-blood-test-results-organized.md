@@ -2,7 +2,7 @@
 title: How to keep your family's blood test results organized
 description: Tracking blood tests for a parent, a child or a partner as well as yourself? A simple way to keep everyone's lab results separate, dated and ready for appointments.
 date: 2026-12-18
-status: draft
+status: scheduled
 seed: 01-family-baseline
 hero: /img/shots/01-family-baseline/profiles.jpg
 hero_alt: BioMap family profiles for five fictional people: Me, Dad, Mom, Maya and Nana
@@ -45,7 +45,7 @@ BioMap was built with families in mind. Each person gets their own **profile** w
 ![BioMap dashboard for the sample profile Dad](/img/shots/01-family-baseline/dad-dashboard.jpg "Dad's results, on their own dashboard")
 :::
 
-Each profile has its own dashboard, its own charts and its own timeline, including notes, vaccinations and prescriptions, and reminders for the next blood test or appointment. With BioMap Pro you can keep up to 15 profiles and export a GP-ready PDF summary for any of them to bring to an appointment. The free version includes 2 profiles.
+Each profile has its own dashboard, its own charts and its own timeline, including notes, vaccinations and prescriptions, and reminders for the next blood test or appointment. You can keep up to 15 profiles and export a GP-ready PDF summary for any of them to bring to an appointment.
 
 ![BioMap dashboard for the sample profile Nana](/img/shots/01-family-baseline/nana-dashboard.jpg "Every profile keeps its own history (sample data)")
 

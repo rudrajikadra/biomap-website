@@ -2,7 +2,7 @@
 title: Creatinine, eGFR and BUN: the three kidney numbers on a blood test
 description: Most metabolic panels include three results about the kidneys. Here's what creatinine, eGFR and BUN each measure, and why eGFR is an estimate, not a measurement.
 date: 2026-12-16
-status: draft
+status: scheduled
 seed: 02-in-range-drifting
 hero: /img/shots/02-in-range-drifting/egfr.jpg
 hero_alt: BioMap eGFR trend chart with its reference zone at the high end of the bar

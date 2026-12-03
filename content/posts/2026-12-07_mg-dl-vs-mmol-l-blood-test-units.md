@@ -2,7 +2,7 @@
 title: mg/dL vs mmol/L: why the same blood test can show different numbers
 description: Glucose, cholesterol, vitamin D and HbA1c are printed in different units depending on the lab. Here's what mg/dL and mmol/L mean and how to compare them.
 date: 2026-12-07
-status: draft
+status: scheduled
 seed: 02-in-range-drifting
 hero: /img/shots/02-in-range-drifting/glucose-mgdl.jpg
 hero_alt: BioMap glucose trend chart, switchable between mg/dL and mmol/L
@@ -46,7 +46,7 @@ It also makes it hard to see a trend. If three tests are in mg/dL and the fourth
 ## How to compare results across labs
 
 1. **Check the unit column first.** Every result on a lab report should have a unit printed next to it. If two reports disagree, compare the units before the numbers.
-2. **Convert to one system.** Our free [lab unit converter](/tools/lab-unit-converter/) handles glucose, cholesterol, triglycerides, HbA1c, creatinine, vitamin D, B12 and more.
+2. **Convert to one system.** Our [lab unit converter](/tools/lab-unit-converter/) handles glucose, cholesterol, triglycerides, HbA1c, creatinine, vitamin D, B12 and more.
 3. **Compare like with like.** Only line up results that are in the same unit and, ideally, from labs using similar methods.
 
 ## How BioMap shows it
