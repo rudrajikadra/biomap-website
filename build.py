@@ -282,6 +282,7 @@ def build(today, preview):
         {"@context": "https://schema.org", "@type": "WebSite", "name": "BioMap",
          "url": SITE["base_url"] + "/", "publisher": org})
     home = render("home.html", cta=store_link("web-home"), cta2=store_link("web-home-features"),
+                  cta_demo=store_link("web-demo"), cta_demo_app=store_link("web-demo-app"),
                   latest="".join(card(x) for x in live[:3]),
                   latest_display="" if live else ' style="display:none"')
     faq = [{"@type": "Question", "name": strip_tags(q),
