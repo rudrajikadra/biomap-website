@@ -181,7 +181,13 @@ def page(title, desc, path, body, **kw):
                   nav=render("nav.html", cta=store_link("web-nav")),
                   footer=render("footer.html", year=dt.date.today().year, cta=store_link("web-footer"),
                                 privacy=SITE["legal"]["privacy"], terms=SITE["legal"]["terms"],
-                                support=SITE["legal"]["support"]))
+                                support=SITE["legal"]["support"], social=social_links()))
+
+
+def social_links():
+    return "".join(f'<a href="{esc(s["url"])}" rel="me noopener" target="_blank" '
+                   f'aria-label="BioMap on {esc(s["name"])}">{esc(s["name"])}</a>'
+                   for s in SITE.get("social", []))
 
 
 def card(p):
@@ -222,7 +228,8 @@ def build(today, preview):
     live.sort(key=lambda p: p["date_obj"], reverse=True)
     org = {"@type": "Organization", "name": "BioMap", "url": SITE["base_url"] + "/",
            "logo": SITE["base_url"] + "/img/app-icon-512.png",
-           "sameAs": [f"https://apps.apple.com/app/id{SITE['app_id']}"]}
+           "sameAs": [f"https://apps.apple.com/app/id{SITE['app_id']}"]
+                     + [s["url"] for s in SITE.get("social", [])]}
     urls = [("/", today), ("/blog/", today), ("/tools/lab-unit-converter/", today)]
 
     # posts
@@ -322,7 +329,8 @@ def build(today, preview):
             "- Platforms: iPhone and iPad (iOS/iPadOS 26+), Mac with Apple silicon (macOS 26+), Apple Vision Pro",
             "- Privacy: results are stored on the device and in the user's own private iCloud; "
             "no BioMap server stores health data",
-            f"- Privacy policy: {SITE['legal']['privacy']}", ""] + \
+            f"- Privacy policy: {SITE['legal']['privacy']}"] + \
+           [f"- {s['name']}: {s['url']}" for s in SITE.get("social", [])] + [""] + \
            ["## Features", ""] + [f"- {f}" for f in FEATURES] + ["", "## Pages", "",
             f"- [Home]({B}/): what BioMap does, every feature and FAQ",
             f"- [Lab unit converter]({B}/tools/lab-unit-converter/): convert blood test results between "

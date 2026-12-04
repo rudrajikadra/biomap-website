@@ -157,6 +157,9 @@ th{color:var(--text);font-weight:650;background:rgba(16,32,60,.6)}
 .foot-brand img{border-radius:7px}
 .foot nav{display:flex;flex-wrap:wrap;gap:22px;margin:20px 0 8px}
 .foot nav a{color:var(--muted);font-size:15px}
+.foot-social{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:14px 0 10px;font-size:14px}
+.foot-social a{color:var(--body);border:1px solid var(--line);border-radius:999px;padding:5px 14px}
+.foot-social a:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
 
 /* Apple badge: official artwork only, never recolored; min 40px tall; clear space >= 1/4 height */
 .badge-link{display:inline-block;padding:4px 0;line-height:0}

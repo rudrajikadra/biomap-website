@@ -12,5 +12,27 @@
     "terms": "https://rudrajikadra.github.io/biomap-legal/terms.html",
     "support": "https://rudrajikadra.github.io/biomap-legal/support.html"
   },
-  "indexnow_key": "7851fc7f91d5e5c78d287790a49d8606"
+  "indexnow_key": "7851fc7f91d5e5c78d287790a49d8606",
+  "social": [
+    {
+      "name": "Instagram",
+      "handle": "@getbiomap",
+      "url": "https://www.instagram.com/getbiomap/"
+    },
+    {
+      "name": "TikTok",
+      "handle": "@getbiomap",
+      "url": "https://www.tiktok.com/@getbiomap"
+    },
+    {
+      "name": "Facebook",
+      "handle": "BioMap",
+      "url": "https://www.facebook.com/profile.php?id=61591568855291"
+    },
+    {
+      "name": "X",
+      "handle": "@getbiomap",
+      "url": "https://x.com/getbiomap"
+    }
+  ]
 }
