@@ -173,7 +173,19 @@ def head(title, desc, path, og_image="/img/og-default.jpg", kind="website", extr
     url = SITE["base_url"] + path
     img = SITE["base_url"] + og_image
     return render("head.html", title=esc(title), desc=esc(desc), url=url, og_image=img,
-                  og_type=kind, app_id=SITE["app_id"], extra=extra)
+                  og_type=kind, app_id=SITE["app_id"], extra=extra, analytics=analytics_tags())
+
+
+def analytics_tags():
+    """Umami Cloud: cookieless, no personal data, honours Do Not Track. Counts only on the
+    live domain, so local previews never pollute the numbers. Empty until an ID is set."""
+    wid = SITE.get("umami_website_id", "").strip()
+    if not wid:
+        return ""
+    host = SITE["base_url"].split("//", 1)[1]
+    return (f'<script defer src="https://cloud.umami.is/script.js" data-website-id="{esc(wid)}" '
+            f'data-domains="{host}" data-do-not-track="true"></script>\n'
+            '<script defer src="/js/track.js"></script>')
 
 
 def page(title, desc, path, body, **kw):
