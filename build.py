@@ -11,7 +11,7 @@ Writes  Website/dist/  (the deploy root: index, /blog/, /blog/<slug>/, /tools/â€
 Post front matter (between --- lines):  title, description, date (YYYY-MM-DD, the publish day),
 updated (optional), status (draft | scheduled), hero (/img/... path), hero_alt, seed (demo-data seed
 the screenshots came from â€” one seed per post), tags (comma list), sources (one per line: "Label | URL").
-In the body, {{app_link}} becomes a campaign-tagged App Store URL (ct=web-blog).
+In the body, {{app_link}} becomes a campaign-tagged App Store URL (ct=website, like every link on the site).
 """
 import argparse
 import datetime as dt
@@ -25,6 +25,12 @@ ROOT = Path(__file__).resolve().parent
 SITE = json.loads((ROOT / "site.json").read_text())
 TPL = ROOT / "templates"
 DIST = ROOT / "dist"
+
+
+# One campaign token for every App Store link on the site (user, 2026-12-04), so App Store
+# Connect reports all website traffic as a single campaign. Which badge was tapped is
+# measured in Umami instead (static/js/track.js labels each link by where it sits).
+WEB_CT = SITE.get("web_campaign", "website")
 
 
 def store_link(ct):
@@ -156,7 +162,7 @@ def parse_post(path):
         if not meta.get(req):
             raise SystemExit(f"{path.name}: front matter needs '{req}'")
     meta["slug"] = path.stem.split("_", 1)[-1]
-    meta["body_md"] = m.group(2).replace("{{app_link}}", store_link("web-blog"))
+    meta["body_md"] = m.group(2).replace("{{app_link}}", store_link(WEB_CT))
     meta["date_obj"] = dt.date.fromisoformat(meta["date"])
     meta["sources_list"] = [s.split("|", 1) for s in meta.get("sources", "").split("\n") if "|" in s]
     meta["tags_list"] = [t.strip() for t in meta.get("tags", "").split(",") if t.strip()]
@@ -190,8 +196,8 @@ def analytics_tags():
 
 def page(title, desc, path, body, **kw):
     return render("base.html", head=head(title, desc, path, **kw), body=body,
-                  nav=render("nav.html", cta=store_link("web-nav")),
-                  footer=render("footer.html", year=dt.date.today().year, cta=store_link("web-footer"),
+                  nav=render("nav.html", cta=store_link(WEB_CT)),
+                  footer=render("footer.html", year=dt.date.today().year, cta=store_link(WEB_CT),
                                 privacy=SITE["legal"]["privacy"], terms=SITE["legal"]["terms"],
                                 support=SITE["legal"]["support"], social=social_links()))
 
@@ -264,7 +270,7 @@ def build(today, preview):
                       date=nice_date(p["date_obj"]), iso=p["date"], minutes=max(2, round(words / 220)),
                       hero=p["hero"], hero_alt=esc(p["hero_alt"]), content=md(p["body_md"]),
                       sources=src, updated=nice_date(dt.date.fromisoformat(upd)),
-                      cta=store_link("web-blog"),
+                      cta=store_link(WEB_CT),
                       related="".join(card(q) for q in related))
         out = DIST / "blog" / p["slug"] / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
@@ -273,7 +279,7 @@ def build(today, preview):
         urls.append((f"/blog/{p['slug']}/", dt.date.fromisoformat(upd)))
 
     # blog index
-    blog = render("blog.html", cta=store_link("web-blog-index"), cards="".join(card(p) for p in live) or
+    blog = render("blog.html", cta=store_link(WEB_CT), cards="".join(card(p) for p in live) or
                   '<p class="empty">The first articles are on their way.</p>')
     (DIST / "blog").mkdir(exist_ok=True)
     (DIST / "blog" / "index.html").write_text(page(
@@ -293,8 +299,8 @@ def build(today, preview):
                      "featureList": FEATURES}) + jsonld(
         {"@context": "https://schema.org", "@type": "WebSite", "name": "BioMap",
          "url": SITE["base_url"] + "/", "publisher": org})
-    home = render("home.html", cta=store_link("web-home"), cta2=store_link("web-home-features"),
-                  cta_demo=store_link("web-demo"), cta_demo_app=store_link("web-demo-app"),
+    home = render("home.html", cta=store_link(WEB_CT), cta2=store_link(WEB_CT),
+                  cta_demo=store_link(WEB_CT), cta_demo_app=store_link(WEB_CT),
                   latest="".join(card(x) for x in live[:3]),
                   latest_display="" if live else ' style="display:none"')
     faq = [{"@type": "Question", "name": strip_tags(q),
@@ -307,7 +313,7 @@ def build(today, preview):
         SITE["description"], "/", home, extra=app_ld))
 
     # tool
-    tool = render("converter.html", cta=store_link("web-tool"))
+    tool = render("converter.html", cta=store_link(WEB_CT))
     (DIST / "tools" / "lab-unit-converter").mkdir(parents=True, exist_ok=True)
     (DIST / "tools" / "lab-unit-converter" / "index.html").write_text(page(
         "Lab unit converter: mg/dL to mmol/L and more | BioMap",
@@ -316,7 +322,7 @@ def build(today, preview):
         "/tools/lab-unit-converter/", tool))
 
     (DIST / "404.html").write_text(page("Page not found | BioMap", "This page doesn't exist.", "/404.html",
-                                        render("404.html", cta=store_link("web-404"))))
+                                        render("404.html", cta=store_link(WEB_CT))))
 
     # sitemap, robots, feed
     sm = "".join(f"<url><loc>{SITE['base_url']}{u}</loc><lastmod>{d.isoformat()}</lastmod></url>"
