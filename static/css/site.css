@@ -91,7 +91,7 @@ summary:after{content:"+";float:right;color:var(--accent);font-weight:400}
 details[open] summary:after{content:"–"}
 details p{color:var(--body);margin-top:10px}
 .endcta{display:flex;flex-direction:column;align-items:center;gap:10px;padding:48px}
-.endcta img:first-child{border-radius:22px;box-shadow:0 0 50px rgba(79,155,255,.35)}
+.endcta > img:first-child{border-radius:22px;box-shadow:0 0 50px rgba(79,155,255,.35)}
 .endcta h2{margin:8px 0 0;font-size:44px}.endcta .lead{margin:0 0 14px}
 
 /* blog cards */
