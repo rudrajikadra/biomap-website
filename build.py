@@ -10,8 +10,14 @@ Writes  Website/dist/  (the deploy root: index, /blog/, /blog/<slug>/, /tools/�
 
 Post front matter (between --- lines):  title, description, date (YYYY-MM-DD, the publish day),
 updated (optional), status (draft | scheduled), hero (/img/... path), hero_alt, seed (demo-data seed
-the screenshots came from — one seed per post), tags (comma list), sources (one per line: "Label | URL").
+the screenshots came from — one seed per post), tags (comma list), sources (one per line: "Label | URL"),
+seo_title (optional: a shorter <title> for search results when the headline is long).
 In the body, {{app_link}} becomes a campaign-tagged App Store URL (ct=website, like every link on the site).
+
+Sitemap <lastmod> dates are real, never the build day (the site rebuilds daily): a post uses its
+`updated` or `date`; home and /blog/ use the newest live post or site.json "site_updated", whichever
+is later; the converter uses "site_updated". Bump "site_updated" when templates, the home page or the
+converter change. indexnow.py pings only URLs whose lastmod is today or yesterday.
 """
 import argparse
 import datetime as dt
@@ -175,11 +181,21 @@ def nice_date(d):
     return d.strftime("%B %-d, %Y")
 
 
-def head(title, desc, path, og_image="/img/og-default.jpg", kind="website", extra=""):
+def head(title, desc, path, og_image="/img/og-default.jpg", kind="website", extra="", robots=""):
     url = SITE["base_url"] + path
     img = SITE["base_url"] + og_image
+    if og_image == "/img/og-default.jpg":   # the only 1200×630 card; say so, previews render faster
+        extra = ('<meta property="og:image:width" content="1200">\n'
+                 '<meta property="og:image:height" content="630">\n') + extra
+    if robots:
+        extra = f'<meta name="robots" content="{robots}">\n' + extra
     return render("head.html", title=esc(title), desc=esc(desc), url=url, og_image=img,
                   og_type=kind, app_id=SITE["app_id"], extra=extra, analytics=analytics_tags())
+
+
+def title_tag(t):
+    """Add the brand only when it still fits in a search result (~60 chars)."""
+    return t + " | BioMap" if len(t) <= 52 else t
 
 
 def analytics_tags():
@@ -248,7 +264,9 @@ def build(today, preview):
            "logo": SITE["base_url"] + "/img/app-icon-512.png",
            "sameAs": [f"https://apps.apple.com/app/id{SITE['app_id']}"]
                      + [s["url"] for s in SITE.get("social", [])]}
-    urls = [("/", today), ("/blog/", today), ("/tools/lab-unit-converter/", today)]
+    site_day = dt.date.fromisoformat(SITE["site_updated"])
+    newest = max([site_day] + [dt.date.fromisoformat(p.get("updated") or p["date"]) for p in live])
+    urls = [("/", newest), ("/blog/", newest), ("/tools/lab-unit-converter/", site_day)]
 
     # posts
     for idx, p in enumerate(live):
@@ -274,8 +292,10 @@ def build(today, preview):
                       related="".join(card(q) for q in related))
         out = DIST / "blog" / p["slug"] / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(page(f'{p["title"]} | BioMap', p["description"], f"/blog/{p['slug']}/", body,
-                            og_image=p["hero"], kind="article", extra=ld))
+        # Heroes are tall phone screenshots (900×1956): as a link preview they crop to a thin strip,
+        # so social cards use the 1200×630 default; the hero stays the BlogPosting image.
+        out.write_text(page(title_tag(p.get("seo_title") or p["title"]), p["description"],
+                            f"/blog/{p['slug']}/", body, kind="article", extra=ld))
         urls.append((f"/blog/{p['slug']}/", dt.date.fromisoformat(upd)))
 
     # blog index
@@ -309,20 +329,26 @@ def build(today, preview):
     if faq:
         app_ld += jsonld({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faq})
     (DIST / "index.html").write_text(page(
-        "BioMap: Blood Test Tracker for iPhone | Track lab results over time",
-        SITE["description"], "/", home, extra=app_ld))
+        "BioMap: Blood Test Tracker | Track lab results over time",
+        SITE.get("home_description") or SITE["description"], "/", home, extra=app_ld))
 
     # tool
     tool = render("converter.html", cta=store_link(WEB_CT))
+    tool_ld = jsonld({"@context": "https://schema.org", "@type": "WebApplication",
+                      "name": "Lab unit converter", "applicationCategory": "HealthApplication",
+                      "operatingSystem": "Any", "browserRequirements": "Requires JavaScript",
+                      "url": SITE["base_url"] + "/tools/lab-unit-converter/",
+                      "description": "Convert blood test results between US conventional units and SI units.",
+                      "publisher": org})
     (DIST / "tools" / "lab-unit-converter").mkdir(parents=True, exist_ok=True)
     (DIST / "tools" / "lab-unit-converter" / "index.html").write_text(page(
         "Lab unit converter: mg/dL to mmol/L and more | BioMap",
         "Convert blood test results between US conventional units and SI units: glucose, cholesterol, "
         "triglycerides, HbA1c, creatinine, vitamin D, B12 and more.",
-        "/tools/lab-unit-converter/", tool))
+        "/tools/lab-unit-converter/", tool, extra=tool_ld))
 
     (DIST / "404.html").write_text(page("Page not found | BioMap", "This page doesn't exist.", "/404.html",
-                                        render("404.html", cta=store_link(WEB_CT))))
+                                        render("404.html", cta=store_link(WEB_CT)), robots="noindex"))
 
     # sitemap, robots, feed
     sm = "".join(f"<url><loc>{SITE['base_url']}{u}</loc><lastmod>{d.isoformat()}</lastmod></url>"

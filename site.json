@@ -4,6 +4,8 @@
   "base_url": "https://getbiomap.com",
   "tagline": "Know your numbers over time",
   "description": "BioMap turns blood test PDFs, scans and photos into one private record of every biomarker, with a trend chart for each, for you and your family. On the App Store for iPhone, iPad and Mac.",
+  "home_description": "BioMap turns blood test PDFs, scans and photos into one private record of every biomarker, with a trend chart for each, for you and your family.",
+  "site_updated": "2026-12-11",
   "app_id": "6780337778",
   "provider_token": "129003483",
   "store_url": "https://apps.apple.com/app/apple-store/id6780337778",

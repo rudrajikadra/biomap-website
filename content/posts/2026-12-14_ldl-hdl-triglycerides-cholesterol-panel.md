@@ -1,5 +1,6 @@
 ---
 title: LDL, HDL and triglycerides: what each number on a cholesterol panel measures
+seo_title: LDL, HDL and triglycerides: a cholesterol panel
 description: A cholesterol panel isn't one number. LDL, HDL, triglycerides and non-HDL cholesterol each measure something different. Here's what each line on the report is.
 date: 2026-12-14
 status: scheduled

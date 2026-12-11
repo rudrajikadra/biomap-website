@@ -1,5 +1,6 @@
 ---
 title: Vitamin B12 and folate blood tests: what they measure and why they're paired
+seo_title: Vitamin B12 and folate blood tests, explained
 description: Vitamin B12 and folate are two B vitamins the body uses to make red blood cells. Here's what each blood test measures and why they're often ordered together.
 date: 2026-12-22
 status: scheduled

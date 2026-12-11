@@ -1,5 +1,6 @@
 ---
 title: Do you need to fast before a blood test? Which tests ask for it, and why
+seo_title: Do you need to fast before a blood test?
 description: Fasting for a blood test usually means only water for 8 to 12 hours. Here's which common tests may ask for it, why food matters, and what's usually allowed.
 date: 2026-12-24
 status: scheduled
